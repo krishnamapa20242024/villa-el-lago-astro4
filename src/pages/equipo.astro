@@ -1,0 +1,44 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { img } from "../data/site";
+import { cuerpoTecnico } from "../data/directiva";
+import { listaLogros, logros } from "../data/logros";
+const tecnicos = cuerpoTecnico.slice(0, 2);
+---
+<MainLayout title="Equipo masculino" description="Equipo masculino del Club Deportivo Villa El Lago.">
+  <PageHeader titulo="Equipo masculino" subtitulo="Conoce al plantel y al cuerpo técnico." />
+  <div class="mx-auto max-w-6xl px-4 py-10" data-tabs>
+    <div role="tablist" aria-label="Secciones del equipo" class="mb-8 flex flex-wrap gap-2">
+      <button role="tab" type="button" class="tab-btn" data-tab-target="equipo">El equipo</button>
+      <button role="tab" type="button" class="tab-btn" data-tab-target="tecnico">Cuerpo técnico</button>
+      <button role="tab" type="button" class="tab-btn" data-tab-target="logros">Logros</button>
+    </div>
+
+    <section data-tab-panel="equipo">
+      <img src={img("equipo-completo.jpg")} alt="Equipo completo del Club Deportivo Villa El Lago" class="w-full rounded-2xl object-cover shadow-md" />
+      <p class="mt-4 text-lg">Un equipo de fútbol amateur que juega de local en la cancha de Villa El Lago.</p>
+    </section>
+
+    <section data-tab-panel="tecnico" class="hidden">
+      <div class="grid gap-6 sm:grid-cols-2">
+        {tecnicos.map((p) => (
+          <figure class="card">
+            <img src={p.foto} alt={p.fotoAlt ?? ""} loading="lazy" class="aspect-[4/5] w-full rounded-xl object-cover" />
+            <figcaption class="mt-3"><span class="block text-sm font-bold text-brand-600">{p.cargo}</span><span class="text-xl font-extrabold text-navy-900">{p.nombre}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section data-tab-panel="logros" class="hidden">
+      <ul class="space-y-2 text-lg">
+        {listaLogros.map((l) => <li class="card py-3"><span aria-hidden="true">🏆</span> {l}</li>)}
+      </ul>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        {logros.filter((l) => l.imagen).map((l) => <img src={l.imagen} alt={l.imagenAlt ?? ""} loading="lazy" class="w-full rounded-2xl object-cover shadow-md" />)}
+      </div>
+    </section>
+  </div>
+</MainLayout>
+<script>import "../scripts/tabs";</script>

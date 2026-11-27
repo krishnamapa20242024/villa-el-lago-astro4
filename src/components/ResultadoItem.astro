@@ -1,0 +1,16 @@
+---
+import { marcador, veredicto, type Resultado } from "../data/resultados";
+interface Props { r: Resultado }
+const { r } = Astro.props;
+const v = veredicto(r);
+const color = v === "Victoria" ? "bg-emerald-100 text-emerald-800" : v === "Empate" ? "bg-amber-100 text-amber-800" : "bg-red-100 text-red-800";
+---
+<li class="card flex flex-col gap-3">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <span class="font-bold text-navy-900">{r.fecha}</span>
+    <span class={`rounded-full px-3 py-1 text-sm font-bold ${color}`}>{v} {r.golesVilla}-{r.golesRival}</span>
+  </div>
+  {r.rival && <p class="text-lg font-extrabold text-navy-900">{marcador(r)}</p>}
+  {r.contexto && <p class="text-sm text-ink/70">{r.contexto}</p>}
+  {r.foto && <img src={r.foto} alt={r.fotoAlt ?? ""} loading="lazy" class="w-full rounded-xl object-cover" />}
+</li>

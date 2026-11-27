@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #0e1738;
+  --color-navy-900: #14204a;
+  --color-navy-800: #1b2b63;
+  --color-navy-100: #e3e8f6;
+  --color-brand-400: #ff8a3d;
+  --color-brand-500: #f26a1b;
+  --color-brand-600: #d65610;
+  --color-paper: #f5f6fa;
+  --color-ink: #121a33;
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { @apply bg-paper text-ink font-sans antialiased; }
+:focus-visible { outline: 3px solid var(--color-brand-400); outline-offset: 2px; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-full bg-brand-500 px-6 py-3 font-bold text-white transition-colors hover:bg-brand-600; }
+  .btn-outline { @apply inline-flex items-center justify-center rounded-full border-2 border-navy-900 px-6 py-3 font-bold text-navy-900 transition-colors hover:bg-navy-900 hover:text-white; }
+  .card { @apply rounded-2xl bg-white p-5 shadow-md ring-1 ring-navy-900/5; }
+  .section-title { @apply mb-6 text-2xl font-extrabold text-navy-900 sm:text-3xl; }
+  .tab-btn { @apply rounded-full px-5 py-2 text-sm font-bold text-navy-900 transition-colors hover:bg-navy-100 aria-selected:bg-navy-900 aria-selected:text-white; }
+}

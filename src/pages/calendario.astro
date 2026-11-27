@@ -1,0 +1,63 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import ProximoPartido from "../components/ProximoPartido.astro";
+import ResultadoItem from "../components/ResultadoItem.astro";
+import { resultados, estadisticas } from "../data/resultados";
+import { partidos, proximoPartido } from "../data/partidos";
+
+const stats = [
+  { n: estadisticas.victorias, t: "Victorias" },
+  { n: estadisticas.empates, t: "Empate" + (estadisticas.empates === 1 ? "" : "s") },
+  { n: estadisticas.golesAFavor, t: "Goles a favor" },
+  { n: estadisticas.golesEnContra, t: "Goles en contra" },
+];
+const afiches = partidos.filter((p) => p.afiche && p.id !== "provincial-fecha-1");
+const provincial = partidos.find((p) => p.id === "provincial-fecha-1");
+---
+<MainLayout title="Calendario" description="Resultados recientes y próximo partido de Villa El Lago.">
+  <PageHeader titulo="Calendario de partidos" subtitulo="Resultados recientes y próximo encuentro." />
+  <div class="mx-auto max-w-6xl px-4 py-10" data-tabs>
+    <dl class="mb-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+      {stats.map((s) => (
+        <div class="card text-center">
+          <dd class="text-4xl font-extrabold text-brand-500">{s.n}</dd>
+          <dt class="font-semibold text-navy-900">{s.t}</dt>
+        </div>
+      ))}
+    </dl>
+
+    <div role="tablist" aria-label="Calendario" class="mb-6 flex flex-wrap gap-2">
+      <button role="tab" type="button" class="tab-btn" data-tab-target="resultados">Resultados recientes</button>
+      <button role="tab" type="button" class="tab-btn" data-tab-target="proximo">Próximo partido</button>
+    </div>
+
+    <section data-tab-panel="resultados">
+      <ul class="grid gap-4 md:grid-cols-2">
+        {resultados.map((r) => <ResultadoItem r={r} />)}
+      </ul>
+      {provincial?.afiche && (
+        <figure class="mt-8 max-w-md">
+          <img src={provincial.afiche} alt={provincial.afichaAlt ?? ""} loading="lazy" class="w-full rounded-2xl shadow-md" />
+          <figcaption class="mt-2 text-sm text-ink/70">Afiche de la Primera Fecha Provincial, Cancha Regional de Lelbún.</figcaption>
+        </figure>
+      )}
+      {afiches.length > 0 && (
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+          {afiches.map((p) => (
+            <figure>
+              <img src={p.afiche} alt={p.afichaAlt ?? ""} loading="lazy" class="w-full rounded-2xl shadow-md" />
+              <figcaption class="mt-2 text-sm text-ink/70">{p.competencia} · {p.fecha}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <section data-tab-panel="proximo" class="hidden">
+      <ProximoPartido />
+      {proximoPartido?.afiche && <img src={proximoPartido.afiche} alt={proximoPartido.afichaAlt ?? ""} class="mt-6 w-full max-w-md rounded-2xl shadow-md" />}
+    </section>
+  </div>
+</MainLayout>
+<script>import "../scripts/tabs";</script>

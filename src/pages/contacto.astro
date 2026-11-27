@@ -1,0 +1,59 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { CONTACTO, REDES, FAQ } from "../data/contacto";
+---
+<MainLayout title="Contacto" description="Contacta al Club Deportivo Villa El Lago.">
+  <PageHeader titulo="Contacto" subtitulo="Escríbenos o síguenos en redes sociales." />
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-10 lg:grid-cols-2">
+    <div class="space-y-10">
+      <section>
+        <h2 class="section-title">Redes y teléfono</h2>
+        <ul class="space-y-3">
+          {REDES.map((r) => (
+            <li><a href={r.url} target="_blank" rel="noopener noreferrer" class="card flex items-center gap-3 py-3 font-bold text-navy-900 hover:shadow-lg"><img src={r.icono} alt="" width="32" height="32" class="h-8 w-8 object-contain" />{r.nombre} {r.detalle}</a></li>
+          ))}
+          <li><a href={CONTACTO.telefonoHref} class="card block py-3 font-bold text-navy-900 hover:shadow-lg">Presidente: {CONTACTO.telefono}</a></li>
+          <li><a href={CONTACTO.facebookPresidente.url} target="_blank" rel="noopener noreferrer" class="card block py-3 font-bold text-navy-900 hover:shadow-lg">Facebook del presidente</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2 class="section-title">Preguntas frecuentes</h2>
+        <div class="space-y-3">
+          {FAQ.map((f) => (
+            <details class="card"><summary class="cursor-pointer font-bold text-navy-900">{f.pregunta}</summary><p class="mt-2">{f.respuesta}</p></details>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <section>
+      <h2 class="section-title">Envíanos un mensaje</h2>
+      <form id="form-contacto" novalidate class="card space-y-5">
+        <div>
+          <label for="nombre" class="mb-1 block font-semibold text-navy-900">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" aria-describedby="err-nombre" class="w-full rounded-xl border border-navy-900/25 px-4 py-3 aria-[invalid=true]:border-red-600" />
+          <p id="err-nombre" class="mt-1 min-h-5 text-sm text-red-700" role="alert"></p>
+        </div>
+        <div>
+          <label for="correo" class="mb-1 block font-semibold text-navy-900">Correo</label>
+          <input id="correo" name="correo" type="email" autocomplete="email" required aria-describedby="err-correo" class="w-full rounded-xl border border-navy-900/25 px-4 py-3 aria-[invalid=true]:border-red-600" />
+          <p id="err-correo" class="mt-1 min-h-5 text-sm text-red-700" role="alert"></p>
+        </div>
+        <div>
+          <label for="mensaje" class="mb-1 block font-semibold text-navy-900">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5" required minlength="10" aria-describedby="err-mensaje" class="w-full rounded-xl border border-navy-900/25 px-4 py-3 aria-[invalid=true]:border-red-600"></textarea>
+          <p id="err-mensaje" class="mt-1 min-h-5 text-sm text-red-700" role="alert"></p>
+        </div>
+        <button type="submit" class="btn w-full sm:w-auto">Enviar mensaje</button>
+      </form>
+
+      <div id="confirmacion" class="card hidden border-l-8 border-emerald-500" role="status" tabindex="-1">
+        <h3 class="text-2xl font-extrabold text-navy-900">¡Mensaje enviado!</h3>
+        <p class="mt-2">Gracias por escribirnos. El club te responderá pronto.</p>
+        <button type="button" id="enviar-otro" class="btn-outline mt-4">Enviar otro</button>
+      </div>
+    </section>
+  </div>
+</MainLayout>
+<script>import "../scripts/contacto";</script>

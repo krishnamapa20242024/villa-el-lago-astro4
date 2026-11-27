@@ -1,0 +1,29 @@
+---
+import { NAV, SITE, withBase, img } from "../data/site";
+import { CONTACTO, REDES } from "../data/contacto";
+---
+<footer class="mt-16 bg-navy-950 text-white">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3">
+    <div>
+      <p class="text-xl font-extrabold text-brand-400">{SITE.corto}</p>
+      <p class="mt-2 text-white/75">{SITE.lema}</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-1">
+        {NAV.map((i) => <li><a href={withBase(i.href)} class="block py-1 text-white/80 hover:text-brand-400">{i.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="space-y-3">
+      <p>Presidente: {CONTACTO.presidente}</p>
+      <p>Tel: <a class="font-semibold text-brand-400 hover:underline" href={CONTACTO.telefonoHref}>{CONTACTO.telefono}</a></p>
+      <div class="flex gap-3">
+        {REDES.map((r) => (
+          <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={r.nombre} class="rounded-full bg-white p-2 hover:bg-brand-400">
+            <img src={r.icono} alt="" width="24" height="24" class="h-6 w-6 object-contain" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <p class="border-t border-white/10 px-4 py-4 text-center text-sm text-white/60">© {new Date().getFullYear()} {SITE.nombre}</p>
+</footer>
